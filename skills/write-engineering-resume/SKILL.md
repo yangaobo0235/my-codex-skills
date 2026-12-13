@@ -1,95 +1,49 @@
 ---
 name: write-engineering-resume
-description: Rewrite software project descriptions and responsibility bullets into concise, natural, evidence-backed engineering narratives. Use when drafting or revising technical resumes, especially when bullets must communicate architecture, mechanisms, boundaries, failure handling, metrics, character budgets, or fixed-length subtitles without sounding like a technology list or a mechanical STAR template.
+description: 为中文校招和实习简历筛选、编排和改写工程经历，尤其适合用同一份简历投 Java 后端和 AI 应用（Agent、RAG）岗位。适用于从项目材料起稿、调整职责和量化指标、写个人技能及审阅一页投递稿。
 ---
 
-# Write Engineering Resume
+# 中文工程简历
 
-Turn verified engineering work into compact design narratives. Preserve technical truth and make every bullet an independent interview entry point.
+让第一次接触这个行业的面试官读完一条，就知道谁在什么情况下用了这段功能，并能顺着一个有价值的决定往下问。简历留给读者的是问题的入口，候选人手里要有讲得下去的细节。
 
-## Workflow
+## 先辨认本次要改什么
 
-1. Establish the candidate's positioning and the distinct problem solved by each project.
-2. Inspect source code, tests, benchmark reports, or user-provided evidence before choosing claims and metrics.
-3. Assign exactly one capability thesis to each bullet. Write a short title that names that thesis.
-4. Build the sentence as a causal engineering chain: design object and goal -> core mechanism -> boundary, recovery, or correctness guarantee -> verified result.
-5. Remove details that do not strengthen the thesis. Move useful secondary material to another bullet or interview notes.
-6. Check title length, character budget, factual scope, terminology, and overlap across bullets.
+从已有简历、用户反馈和项目材料中提取目标岗位、已定稿内容、可选经历和本轮要解决的问题。通投 Java 后端与 AI 应用时，起草一份能同时读出两种能力的正文。用户只问指标是否可信，就先分析；只改一条，就给能原位替换的一条。已有满意稿时，沿用其术语、语气、标题和密度。早期草案、助手的建议与用户最后的选择不一致时，以当次要求和最近确认的成稿判断偏好；实现情况、时间归属和指标口径另按材料核对。
 
-## Narrative Pattern
+## 从全篇挑职责，再动笔
 
-Prefer this flexible pattern instead of mechanically labeling STAR elements:
+沿用用户从“程序员花海”改稿案例中看重的面试官视角：读完“优化了审核流程”，面试官还要先问审核什么；读完“补件后按本轮材料重新生成报告”，第一问就能落在“旧报告为什么不能复用”。选题时试着把第一问推进到这个深度。用户指定参考文章时，用其中的具体追问检验自己的稿件。
 
-`**Capability title:** Design or build X; use A and B to implement Y, add C to control a boundary or failure mode, and achieve or support Z.`
+- **先看候选范围。** 用户给了多个仓库、版本或功能分支时，先辨认实际业务入口、关键规则和对应的测试、日志或样例。分支新旧不能决定亮点强弱。旧简历可提示去哪里找，现行版本与历史项目按各自发生时期写。区分个人做的步骤、团队系统提供的能力以及尚待实现的设想。
+- **用追问筛选。** 每个候选点试答三件事：外行能否一句话听懂场景？遇到哪种例外需要我作决定？面试官自然会追问什么，我能举出哪个例子？同是支付，“到期先查支付结果，再决定入账或关单”能谈清一个真实取舍；“负责支付系统”会把提问范围扩大到整套资金链路。纯框架名如果只会把追问引到无关底层，降低优先级。窄行业保留真实对象，把现场问题换成外行能懂的说法。
+- **把入选点放回同一页比较。** 最近实习优先放能代表岗位、且彼此有分工的职责。例如先写人怎样用 Python 助手，再写 Java 后台如何按业务轮次接住结果，接上有区分度的交易规则。另一次实习即使也用 AI，可以突出权限、引用依据或制度变更；另一个项目也用检索，就写它独有的适用条件。两套系统确实属于同段实习时，在简介中各用一句交代使用者和用途。保留原有公司与时间归属。
+- **个人项目沿用户完成任务的顺序排。** 先说明谁会用、遇到什么问题，再挑体现独立设计的转折。例如从自助排障、查指南到确认报修、预约到场。优先展示模型给建议、人确认、业务服务执行之间怎样交接。按实际材料决定顺序和条数。用户要听取舍时，说清哪个候选被换掉，换回了什么更值得问的内容。
 
-Not every bullet needs a metric. Use one only when its dataset, workload, environment, and measurement scope are defensible. A concrete correctness guarantee or supported scenario can be a stronger ending than a weak number.
+## 写成能直接粘贴的中文
 
-Write naturally:
+**简介交代业务，职责展开关键动作。** 实习用“业务简介”交代服务对象、发生场景和工作范围；个人项目用“项目简介”交代用户如何走完整个流程。有“核心技术”行时按实际服务或语言分组，保留能在正文或面试中展开的主要组件。让读者先认得平台，在条目里才看到实现细节。
 
-- Start with a decisive verb such as design, divide, build, introduce, persist, constrain, or evaluate.
-- Name the engineering object early: boundary, workflow, state machine, retrieval chain, tool policy, or consistency mechanism.
-- Embed technologies where they explain how the design works; never lead with a stack inventory.
-- Include the hard part: authority ownership, state transition, idempotency, retry, recovery, validation, degradation, or audit evidence.
-- End on impact, coverage, quality, or the undesirable outcome prevented.
+**每条给一个具体的小标题。** “报修草稿确认”“竞拍出价与延时”能让人预判下面会讲哪件事。正文直接写校验、筛选、复用、补读、取回等动作。用一两句把触发条件、动作和用户看到的结果串起来；一道业务判断需要几步才讲清时，把它们留在同一条。用 STAR 在幕后检查背景、行动和结果，选型对比、数据模型和完整故障故事留给面试。读一遍，删掉套话、功能清单、刻意的排比和每条重复的“参与／负责”。
 
-## Bullet Boundaries
+例如，原稿写“使用事务和锁实现预约并发控制”，可在材料支持时改为：
 
-Give each bullet one thesis, not one technology. Multiple components are allowed only when they form one causal chain and invite one family of interview questions.
+> **上门预约**　提交预约时，按固定顺序锁定工单和时段。取得锁后再校验截止时间与剩余名额，避免两张工单占用最后一个名额。
 
-Split or refocus a bullet when:
+这条留给面试官的追问是“请求进来时还有名额，为什么拿到锁还要再查？”没有性能数字也足以入选。用户限定字数或标题长度时按约定核对，否则以自然读完、在目标版面约一至两行为宜。
 
-- its title needs two unrelated nouns joined by "and";
-- deleting half the sentence leaves the same conclusion intact;
-- it mixes unrelated topics such as authentication, concurrency, and retrieval;
-- the likely follow-up questions require separate system explanations.
+## 把指标放在真正关心它的人旁边
 
-Keep a multi-stage chain together when every stage is necessary to explain one outcome, such as stock warmup -> atomic reservation -> asynchronous order creation -> failure compensation.
+先挑值得衡量的职责，再找合适的数据。有人等待结果，看服务端处理或端到端等待；后台核验，看字段可用性或与人工结论的一致性；检索看固定题集上的命中或召回；并发控制看重复请求后究竟产生几笔业务记录。一个数字应回答这条职责提出的问题，而且测量范围确实覆盖这段流程。
 
-## Project Description
+- **先定问题和口径，再写数字。** 从已有日志、评测或回放中核对样本单位、分母、计时边界、对照版本。正文只留理解结论所需的限定词，其余留作追问依据。“提取到可用字段的图片数”只能说明可用性，准确率需要人工标注；候选条款对减少只能说明送入比对的量变少。有上限的产品规则可以写，但“最多合并多少笔”单独不能证明业务改善。
+- **实习和个人项目各用合适的证据。** 实习优先找真实运行样本；个人项目可用固定输入回归、检索回放或并发测试。描述测到的环节，例如“回答前历史上下文估算量”，保留样本条件。局部回放的数字不能推及线上规模、成本或整体耗时。
+- **处理缺口和冲突。** 缺结果时先给能投递的定性版本；若本轮需要补测，再确定最小可复现对照、在可用材料上执行并记录结果。用户保留的旧指标与新材料冲突时，说明各自的定义和待核对项，保留用户已定的编辑范围。示意数、目标值、不同版本下的结果不可合成一条实绩。对多段经历，优先寻找各段真正有解释力的数字，数量由证据和篇幅决定。
 
-Use the description to establish origin, evolution, system boundary, and problem statement. Do not repeat all responsibilities or list the complete stack.
+## 整页收束与交付
 
-When a project evolved, state the chronology explicitly. For example, say that an existing Java business platform was extended with a Python Agent runtime rather than implying a greenfield dual-language architecture.
+沿用这位用户已有的单页风格时，默认按教育背景、倒序实习、项目经历、个人技能组织。已满意的样式是两段实习和一个项目各四条职责、个人技能四条；换了素材、版面或岗位可以调整。常用技能分组是 Java 后端、Agent 应用开发、RAG 与检索、中间件与服务通信。每组用一两项具体实践说明用它做过什么；某个组件找不到使用场景时，先核对或删去。
 
-For multiple projects, give each a non-overlapping thesis. Make their relationship clear as progression, contrast, or complementary coverage.
+交正文前通读整页：三段各能引出哪个不同的问题？简介是否重复职责？每项量化能否说清怎么测？技能里的组件能否指向一个操作？条目默认只加粗开头的小标题，数字采用正常字重。需要可投递文件时，内容定稿后再调字号、行距、模块间距和页边距；看实际导出的 A4 页面，避免大块底部留白或第二行只挂几个字。优先删重句或补一个有用的业务条件，把同一条读顺。
 
-## Constraint Handling
-
-- Treat a requested title length as exact. Count visible Chinese characters and Latin tokens according to the user's stated convention; if unspecified, count each displayed character and exclude Markdown markers and the trailing colon.
-- Treat a character limit as a hard ceiling unless the user explicitly calls it approximate. Count the final visible bullet, including the title, punctuation, Latin letters, digits, and spaces.
-- Preserve standard technical names such as `requestId`, `Last-Event-ID`, `Recall@6`, and product names.
-- Prefer one semicolon or two compact clauses over many comma-separated fragments.
-- Avoid inflated ownership verbs when evidence only shows participation or implementation.
-
-## Evidence Rules
-
-- Never invent scale, accuracy, latency, concurrency, business impact, or production use.
-- Distinguish offline retrieval replay, routing evaluation, integration testing, and end-to-end production results.
-- Use the newest defensible metric when old resume claims conflict with current repository evidence.
-- Retain scope qualifiers when they prevent overclaiming.
-- Do not call synthetic or frozen evaluation cases real production traffic.
-
-## Quality Check
-
-Before returning the draft, verify:
-
-1. One bullet proves one capability thesis.
-2. The first clause tells the reader what was designed, not merely which library was used.
-3. Technologies form a coherent execution chain.
-4. At least one non-happy-path concern appears where relevant.
-5. Every number is traceable and accurately scoped.
-6. Bullets within and across projects do not compete for the same story.
-7. Titles follow one grammatical style and meet the requested length.
-8. Every bullet meets the character budget after formatting is removed.
-
-## Common Failures
-
-Avoid:
-
-- technology inventories disguised as responsibilities;
-- generic claims such as "improved efficiency" without mechanism or evidence;
-- one bullet combining several independent resume highlights;
-- repeating the project description in the first bullet;
-- forcing a metric into every bullet;
-- dense abbreviations that save characters but make the sentence unnatural;
-- presenting an Agent suggestion as authoritative business truth when deterministic services own the decision.
+请求写稿时先给可直接用的版本。请求比较时给明确取舍和理由；请求面试准备时，另给相应条目的第一问、业务例子、异常路径和指标口径。按当前请求交付，避免把整段讲解塞进简历。

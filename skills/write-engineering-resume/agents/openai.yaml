@@ -1,4 +1,4 @@
 interface:
-  display_name: "Engineering Resume Writer"
-  short_description: "Write focused, evidence-backed engineering resume bullets"
-  default_prompt: "Use $write-engineering-resume to rewrite my project experience into concise, evidence-backed engineering resume bullets."
+  display_name: "中文工程简历写作"
+  short_description: "为 Java 后端与 AI 应用岗位筛选工程经历，写出有业务细节、经得起追问的一页简历"
+  default_prompt: "用 $write-engineering-resume 根据我的项目材料和现有简历，选出适合同投 Java 后端与 AI 应用岗位的职责，给我能直接粘贴的中文稿。"
